@@ -9,7 +9,8 @@ What is scaled:
   - every RPC timeout, by wrapping aioshelly's RpcDevice.call_rpc_multiple
     (covers the driver's ping (2s) and RPC (4s) timeouts, and aioshelly's
     init calls)
-  - aioshelly's connect timeout (DEVICE_INIT_TIMEOUT) and websocket heartbeat
+  - aioshelly's connect timeout (DEVICE_INIT_TIMEOUT, or DEVICE_IO_TIMEOUT in
+    aioshelly 12) and websocket heartbeat
   - the reconnect backoff and the connection manager heartbeat (discovery.py)
 
 Retry counts (CONNECTION_RETRIES, PING_RETRIES) and the 1s sleep between pings
@@ -89,6 +90,10 @@ if SCALE != 1:
 		return await _call_rpc_multiple(self, calls, timeout * SCALE)
 
 	rpc_device_module.RpcDevice.call_rpc_multiple = call_rpc_multiple
+
+	# aioshelly 12 bounds the websocket connect with DEVICE_IO_TIMEOUT (13 uses DEVICE_INIT_TIMEOUT).
+	# Scaled after the wrapper above takes it as its default, so RPC timeouts aren't scaled twice.
+	rpc_device_module.DEVICE_IO_TIMEOUT *= SCALE
 
 	discovery.BACKOFF_INITIAL_SECONDS *= SCALE
 	discovery.RECONNECT_LOOP_HEARTBEAT_SECONDS *= SCALE

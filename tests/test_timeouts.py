@@ -7,7 +7,7 @@ tests/run_driver.py). Real values, and what they become here:
 
   RPC timeout (shelly_device._rpc_call)          4s  -> 0.4s
   ping timeout (shelly_device.ping_shelly)       2s  -> 0.2s
-  connect timeout (aioshelly DEVICE_INIT_TIMEOUT) 30s -> 3s
+  connect timeout (aioshelly DEVICE_INIT_TIMEOUT) 30s -> 3s; aioshelly 12 uses DEVICE_IO_TIMEOUT, 10s -> 1s
   websocket heartbeat (aioshelly WS_HEARTBEAT)   55s -> 5.5s; a silent device is noticed after 1.5x that
   reconnect backoff (discovery)                  10s -> 1s initially
   PING_RETRIES (3, 1s apart) and CONNECTION_RETRIES (10) are not scaled.

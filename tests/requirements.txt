@@ -1,5 +1,5 @@
 dbus_fast
-aioshelly
+aioshelly==12.0.0
 # websockets >= 14 breaks the legacy server in dbus_shelly.py (websockets.serve() outside a running loop)
 websockets<14
 zeroconf
