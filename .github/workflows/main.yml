@@ -38,6 +38,11 @@ jobs:
     - name: Install test dependencies
       run: pip install -r tests/requirements.txt
 
+    - name: Make aioshelly use the stdlib json instead of orjson, as on Venus OS
+      run: |
+        cp tests/aioshelly_json.py "$(python -c 'import aioshelly, os; print(os.path.dirname(aioshelly.__file__))')/json.py"
+        pip uninstall -y orjson
+
     - name: Run end-to-end tests
       run: make test
 
